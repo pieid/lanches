@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monocromia Lanches</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f9; /* Light gray background */
+            color: #333;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        .header {
+            background-color: #1a1a1a; /* Dark gray/black for header */
+            color: #fff;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .navbar a {
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+        .navbar a:hover {
+            background-color: #333; /* Slightly lighter dark gray on hover */
+        }
+        .hero {
+            background: linear-gradient(to right, #1a1a1a, #555); /* Dark gray gradient */
+            color: #fff;
+            padding: 4rem 2rem;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: slideInDown 1s ease-out;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out;
+        }
+        .btn-primary {
+            background-color: #4a4a4a; /* Medium gray for primary button */
+            color: #fff;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #666; /* Lighter gray on hover */
+            transform: scale(1.05);
+        }
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #1a1a1a; /* Dark gray for titles */
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .card {
+            background-color: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 20px rgba(0, 0, 0, 0.15);
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 1.5rem;
+        }
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a; /* Dark gray for card titles */
+        }
+        .card-description {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.7); /* Black w/ opacity */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 700px; /* Increased max-width for menu/cart modals */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            animation: zoomIn 0.3s ease-in-out;
+        }
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #333;
+            text-decoration: none;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: #444;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a1a1a; /* Dark gray on focus */
+        }
+        .footer {
+            background-color: #1a1a1a;
+            color: #f9f9f9;
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px; /* Adjust as needed */
+            margin: 0 auto 4rem auto;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel-slide {
+            min-width: 100%;
+            box-sizing: border-box;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 400px; /* Fixed height for carousel images */
+            object-fit: cover;
+            border-radius: 1rem;
+        }
+        .carousel-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            border-radius: 0.5rem;
+            z-index: 10;
+        }
+        .carousel-nav-btn.prev {
+            left: 1rem;
+        }
+        .carousel-nav-btn.next {
+            right: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Shopping Cart Icon */
+        #cartIcon {
+            position: relative;
+        }
+        #cartCount {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ff0000; /* Red dot for count */
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Search bar */
+        .search-bar-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px; /* Adjust as needed */
+        }
+        .search-input {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            border: 1px solid #ccc;
+            border-radius: 9999px;
+            box-sizing: border-box;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.75rem;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem; /* Added gap for better spacing */
+            }
+            .navbar a {
+                margin-bottom: 0; /* Reset margin */
+            }
+            .grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+            .carousel-slide img {
+                height: 250px; /* Adjust height for smaller screens */
+            }
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="container mx-auto flex flex-wrap justify-between items-center py-4 px-4">
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-3xl font-extrabold rounded-lg p-2 text-white hover:bg-transparent transition-colors duration-300">Monocromia Lanches</a>
+                <p class="hidden md:block text-gray-400 text-sm italic">Sabor e Estilo em Cada Mordida.</p>
+            </div>
+            <div class="flex flex-wrap space-x-4 navbar mt-4 md:mt-0">
+                <a href="#best-seller">Destaque</a>
+                <a href="#" id="menuBtn">Menu</a> <!-- Now opens menu modal -->
+                <a href="#promotions">Promoções</a>
+                <a href="#coupons">Cupons</a>
+                <a href="#delivery">Delivery</a>
+                <a href="#locations">Localizações</a>
+                <a href="#app-install">App</a>
+                <a href="#" id="loginBtn">Login</a>
+                <a href="#" id="contactBtn">Fale Conosco</a>
+                <a href="#" id="cartIcon" class="relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cartCount" class="absolute top-[-8px] right-[-8px] bg-red-600 text-white rounded-full px-[6px] text-xs font-bold">0</span>
+                </a>
+                <div class="search-bar-container hidden md:block">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Pesquisar itens...">
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="text-5xl font-extrabold mb-4">Monocromia Lanches: A Arte do Sabor.</h1>
+        <p class="text-xl mb-8">Minimalismo no design, intensidade no paladar. Descubra sua nova obsessão!</p>
+        <button class="btn-primary" onclick="openMenuModal()">Ver Menu Completo</button>
+    </section>
+
+    <!-- Best-Selling Sandwich Section -->
+    <section id="best-seller" class="container mx-auto py-16 px-4">
+        <h2 class="section-title">O Ícone da Monocromia: O Essencial.</h2>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-8 bg-white p-8 rounded-xl shadow-lg">
+            <img src="https://placehold.co/600x400/333333/ffffff?text=Lanche+Essencial" alt="Lanche Essencial - Mais Vendido" class="w-full md:w-1/2 rounded-lg object-cover h-auto md:h-96">
+            <div class="text-center md:text-left md:w-1/2">
+                <h3 class="text-3xl font-bold text-gray-800 mb-4">Lanche Essencial: Simplicidade e Perfeição.</h3>
+                <p class="text-lg text-gray-700 mb-4">Pão rústico, hambúrguer de carne premium, queijo provolone derretido, cebola caramelizada e maionese defumada. A essência do sabor em um só lanche.</p>
+                <button class="btn-primary" onclick="addItemToCart(menuItems.find(item => item.name === 'Lanche Essencial'))">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carousel Section -->
+    <section id="carousel-section" class="container mx-auto py-16 px-4">
+        <h2 class="section-title">Imagens que Despertam o Apetite.</h2>
+        <div class="carousel-container">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-slide">
+                    <img src="https://placehold.co/800x400/333333/ffffff?text=Hambúrguer+Artesanal+P&B" alt="Hambúrguer Artesanal">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://placehold.co/800x400/555555/ffffff?text=Combo+Elegante" alt="Combo Família">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://placehold.co/800x400/777777/ffffff?text=Opção+Vegana+Sofisticada" alt="Veggie Power">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://placehold.co/800x400/999999/333333?text=Doces+Clássicos" alt="Sobremesas Irresistíveis">
+                </div>
+            </div>
+            <button class="carousel-nav-btn prev" id="carouselPrev">&#10094;</button>
+            <button class="carousel-nav-btn next" id="carouselNext">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- Categories for Menu (New Interactive Section) -->
+    <section id="menu-categories" class="container mx-auto py-16 px-4">
+        <h2 class="section-title">Explore Nosso Universo de Sabores.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="card cursor-pointer" onclick="openCategoryModal('Pães')">
+                <img src="https://placehold.co/600x400/aaaaaa/333333?text=Pães" alt="Pães">
+                <div class="card-content">
+                    <h3 class="card-title">Pães</h3>
+                    <p class="card-description">A base perfeita para sua criação.</p>
+                </div>
+            </div>
+            <div class="card cursor-pointer" onclick="openCategoryModal('Proteínas')">
+                <img src="https://placehold.co/600x400/aaaaaa/333333?text=Proteínas" alt="Proteínas">
+                <div class="card-content">
+                    <h3 class="card-title">Proteínas</h3>
+                    <p class="card-description">O coração do seu lanche.</p>
+                </div>
+            </div>
+            <div class="card cursor-pointer" onclick="openCategoryModal('Saladas e Adicionais')">
+                <img src="https://placehold.co/600x400/aaaaaa/333333?text=Adicionais" alt="Saladas e Adicionais">
+                <div class="card-content">
+                    <h3 class="card-title">Saladas e Adicionais</h3>
+                    <p class="card-description">Ajuste e incremente seu lanche.</p>
+                </div>
+            </div>
+            <div class="card cursor-pointer" onclick="openCategoryModal('Molhos')">
+                <img src="https://placehold.co/600x400/aaaaaa/333333?text=Molhos" alt="Molhos Diferentes">
+                <div class="card-content">
+                    <h3 class="card-title">Molhos</h3>
+                    <p class="card-description">O toque final que transforma.</p>
+                </div>
+            </div>
+            <div class="card cursor-pointer" onclick="openCategoryModal('Acompanhamentos')">
+                <img src="https://placehold.co/600x400/aaaaaa/333333?text=Acompanhamentos" alt="Acompanhamentos">
+                <div class="card-content">
+                    <h3 class="card-title">Acompanhamentos</h3>
+                    <p class="card-description">Para uma refeição completa.</p>
+                </div>
+            </div>
+            <div class="card cursor-pointer" onclick="openCategoryModal('Bebidas')">
+                <img src="https://placehold.co/600x400/aaaaaa/333333?text=Bebidas" alt="Bebidas">
+                <div class="card-content">
+                    <h3 class="card-title">Bebidas</h3>
+                    <p class="card-description">Para refrescar seu momento.</p>
+                </div>
+            </div>
+            <div class="card cursor-pointer" onclick="openCategoryModal('Doces')">
+                <img src="https://placehold.co/600x400/aaaaaa/333333?text=Doces" alt="Doces">
+                <div class="card-content">
+                    <h3 class="card-title">Doces</h3>
+                    <p class="card-description">O final perfeito para sua experiência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section id="promotions" class="container mx-auto py-16 px-4">
+        <h2 class="section-title">Promoções Exclusivas.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="card bg-gray-100">
+                <div class="card-content">
+                    <h3 class="card-title text-gray-800">Combo Harmonia Perfeita!</h3>
+                    <p class="card-description">Seu lanche favorito, acompanhamento e bebida por um preço inigualável.</p>
+                    <p class="font-bold text-lg text-gray-700">A partir de R$ 39,90</p>
+                </div>
+            </div>
+            <div class="card bg-gray-200">
+                <div class="card-content">
+                    <h3 class="card-title text-gray-800">O Doce Contraste!</h3>
+                    <p class="card-description">Qualquer hambúrguer doce + milkshake com 25% de desconto. A combinação ideal!</p>
+                    <p class="font-bold text-lg text-gray-700">Aproveite a doçura!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coupons Section -->
+    <section id="coupons" class="container mx-auto py-16 px-4">
+        <h2 class="section-title">Seus Cupons de Desconto.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="card bg-gray-100 border-gray-400 border-2 border-dashed">
+                <div class="card-content text-center">
+                    <h3 class="card-title text-gray-700">15% OFF no seu Primeiro Pedido!</h3>
+                    <p class="card-description">Use o código: <span class="font-bold text-lg text-gray-900">MONO15</span></p>
+                    <button class="btn-primary mt-4">Copiar Código</button>
+                </div>
+            </div>
+            <div class="card bg-gray-200 border-gray-400 border-2 border-dashed">
+                <div class="card-content text-center">
+                    <h3 class="card-title text-gray-700">Entrega Grátis acima de R$60!</h3>
+                    <p class="card-description">Válido para pedidos via aplicativo. Sem código necessário!</p>
+                    <button class="btn-primary mt-4" onclick="scrollToSection('delivery')">Pedir Agora</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Section -->
+    <section id="delivery" class="container mx-auto py-16 px-4">
+        <h2 class="section-title">Delivery Rápido e Eficiente.</h2>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-8 bg-white p-8 rounded-xl shadow-lg">
+            <img src="https://placehold.co/600x400/333333/ffffff?text=Entrega+Monocromia" alt="Serviço de Delivery" class="w-full md:w-1/2 rounded-lg object-cover h-auto md:h-96">
+            <div class="text-center md:text-left md:w-1/2">
+                <h3 class="text-3xl font-bold text-gray-800 mb-4">Seu Lanche Monocromia, Onde Você Estiver.</h3>
+                <p class="text-lg text-gray-700 mb-4">Conforto e qualidade entregues na sua porta. Peça pelo nosso aplicativo e receba seu lanche quentinho.</p>
+                <div class="flex justify-center md:justify-start gap-4">
+                    <a href="#app-install" class="btn-primary">Pedir pelo App</a>
+                    <a href="#" class="btn-primary bg-gray-500 hover:bg-gray-600">Ver Parceiros</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section id="locations" class="container mx-auto py-16 px-4">
+        <h2 class="section-title">Encontre-nos: Nossas Localizações.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="card">
+                <img src="https://placehold.co/600x400/333333/ffffff?text=Unidade+Centro" alt="Unidade Centro">
+                <div class="card-content">
+                    <h3 class="card-title">Unidade Centro</h3>
+                    <p class="card-description">Rua da Harmonia, 123 - Centro, Sua Cidade</p>
+                    <a href="https://maps.google.com/?q=Rua+da+Harmonia,+123,+Sua+Cidade" target="_blank" class="text-gray-600 hover:underline">Ver no Mapa</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://placehold.co/600x400/333333/ffffff?text=Unidade+Shopping" alt="Unidade Shopping">
+                <div class="card-content">
+                    <h3 class="card-title">Unidade Shopping</h3>
+                    <p class="card-description">Av. do Contraste, 456 - Shopping Elegance, Sua Cidade</p>
+                    <a href="https://maps.google.com/?q=Av.+do+Contraste,+456,+Shopping+Elegance,+Sua+Cidade" target="_blank" class="text-gray-600 hover:underline">Ver no Mapa</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Install Section -->
+    <section id="app-install" class="container mx-auto py-16 px-4 bg-gray-100 rounded-xl shadow-inner">
+        <h2 class="section-title">Baixe Nosso Aplicativo.</h2>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+            <div class="text-center md:text-left">
+                <h3 class="text-3xl font-bold text-gray-800 mb-4">A Experiência Monocromia na Palma da Sua Mão.</h3>
+                <p class="text-lg text-gray-700 mb-6">Peça com mais facilidade, gerencie seus pedidos e acesse descontos exclusivos. Baixe agora!</p>
+                <div class="flex justify-center md:justify-start gap-4">
+                    <a href="https://play.google.com/store" target="_blank" class="btn-primary flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 24H17V0H7V24ZM9 2H15V22H9V2ZM18 20.3L23.7 18.7L18 0L0 6.6L18 20.3ZM19 16.5L22.5 15.5L19 2ZM1 8.2L5 9.5L1 18.8ZM19 11.2V12.7L22.5 13.7V12.2L19 11.2Z"/></svg>
+                        Google Play
+                    </a>
+                    <a href="https://www.apple.com/app-store/" target="_blank" class="btn-primary flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-3.314 0-6 2.686-6 6v12c0 3.314 2.686 6 6 6s6-2.686 6-6v-12c0-3.314-2.686-6-6-6zm0 2c2.206 0 4 1.794 4 4v.5c0 .276-.224.5-.5.5s-.5-.224-.5-.5V6c0-1.654-1.346-3-3-3s-3 1.346-3 3v.5c0 .276-.224.5-.5.5s-.5-.224-.5-.5V6c0-2.206 1.794-4 4-4zm-4 10c.552 0 1 .448 1 1s-.448 1-1 1-1-.448-1-1 .448-1 1-1zm8 0c.552 0 1 .448 1 1s-.448 1-1 1-1-.448-1-1 .448-1 1-1z"/></svg>
+                        App Store
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Monocromia Lanches. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeLoginModal">&times;</span>
+            <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Entrar na Sua Conta.</h2>
+            <form>
+                <div class="form-group">
+                    <label for="username">Usuário:</label>
+                    <input type="text" id="username" name="username" class="w-full" placeholder="Seu usuário" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha:</label>
+                    <input type="password" id="password" name="password" class="w-full" placeholder="Sua senha" required>
+                </div>
+                <button type="submit" class="btn-primary w-full mt-4">Acessar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeContactModal">&times;</span>
+            <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Fale Conosco.</h2>
+            <form>
+                <div class="form-group">
+                    <label for="contactName">Nome:</label>
+                    <input type="text" id="contactName" name="contactName" class="w-full" placeholder="Seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">Email:</label>
+                    <input type="email" id="contactEmail" name="contactEmail" class="w-full" placeholder="Seu email" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">Mensagem:</label>
+                    <textarea id="contactMessage" name="contactMessage" rows="5" class="w-full" placeholder="Sua mensagem, sugestão ou dúvida" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full mt-4">Enviar Mensagem</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Menu Modal (Displays Categories) -->
+    <div id="menuModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeMenuModal">&times;</span>
+            <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Nosso Menu Completo.</h2>
+            <div id="menuModalContent" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Categories will be rendered here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Items Modal (Displays items for a selected category) -->
+    <div id="categoryItemsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeCategoryItemsModal">&times;</span>
+            <h2 class="text-2xl font-bold mb-4 text-center text-gray-800" id="categoryItemsTitle"></h2>
+            <div id="categoryItemsContent" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Items for the selected category will be rendered here -->
+            </div>
+            <button class="btn-primary w-full mt-6" onclick="closeCategoryItemsModal()">Voltar ao Menu</button>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeCartModal">&times;</span>
+            <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Seu Carrinho de Compras.</h2>
+            <div id="cartItems" class="space-y-4">
+                <!-- Cart items will be rendered here -->
+            </div>
+            <div id="cartEmptyMessage" class="text-center text-gray-600 mt-4 hidden">Seu carrinho está vazio.</div>
+            <div class="flex justify-between items-center mt-6 pt-4 border-t border-gray-200">
+                <span class="text-xl font-bold">Total:</span>
+                <span id="cartTotal" class="text-xl font-bold">R$ 0,00</span>
+            </div>
+            <button class="btn-primary w-full mt-6" id="checkoutBtn">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <!-- Search Modal (for mobile view) -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeSearchModal">&times;</span>
+            <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Pesquisar Itens.</h2>
+            <input type="text" id="mobileSearchInput" class="search-input mb-4" placeholder="Pesquisar itens...">
+            <div id="searchResults" class="grid grid-cols-1 gap-4">
+                <!-- Search results will be rendered here -->
+            </div>
+            <div id="noSearchResults" class="text-center text-gray-600 mt-4 hidden">Nenhum resultado encontrado.</div>
+        </div>
+    </div>
+
+    <script>
+        // Array para armazenar os itens do carrinho
+        let cart = [];
+
+        // Dados do menu (simulando um banco de dados)
+        const menuItems = [
+            // Pães
+            { id: 'pao_gergelim', name: 'Pão Gergelim', category: 'Pães', price: 5.00, description: 'O clássico, macio e com sementes tostadas.', image: 'https://placehold.co/600x400/aaaaaa/333333?text=Pão+Gergelim' },
+            { id: 'pao_3queijos', name: 'Pão 3 Queijos', category: 'Pães', price: 6.50, description: 'Sabor intenso de três queijos especiais.', image: 'https://placehold.co/600x400/aaaaaa/333333?text=Pão+3+Queijos' },
+            { id: 'pao_italiano', name: 'Pão Italiano', category: 'Pães', price: 5.50, description: 'Tradicional, perfeito para qualquer recheio.', image: 'https://placehold.co/600x400/aaaaaa/333333?text=Pão+Italiano' },
+            { id: 'pao_australiano', name: 'Pão Australiano', category: 'Pães', price: 7.00, description: 'Adocicado e escuro, para uma experiência única.', image: 'https://placehold.co/600x400/aaaaaa/333333?text=Pão+Australiano' },
+            { id: 'pao_brioche', name: 'Pão Brioche', category: 'Pães', price: 7.50, description: 'Extremamente macio e amanteigado.', image: 'https://placehold.co/600x400/aaaaaa/333333?text=Pão+Brioche' },
+
+            // Proteínas
+            { id: 'hamburguer_frango', name: 'Hambúrguer de Frango', category: 'Proteínas', price: 12.00, description: 'Tenro e saboroso, grelhado na perfeição.', image: 'https://placehold.co/600x400/777777/ffffff?text=Hambúrguer+Frango' },
+            { id: 'hamburguer_carne', name: 'Hambúrguer de Carne', category: 'Proteínas', price: 14.00, description: 'Suculento e no ponto, o clássico que você ama.', image: 'https://placehold.co/600x400/777777/ffffff?text=Hambúrguer+Carne' },
+            { id: 'hamburguer_peixe', name: 'Hambúrguer de Peixe', category: 'Proteínas', price: 13.50, description: 'Leve e delicioso, uma alternativa sofisticada.', image: 'https://placehold.co/600x400/777777/ffffff?text=Hambúrguer+Peixe' },
+            { id: 'hamburguer_soja', name: 'Hambúrguer de Soja', category: 'Proteínas', price: 11.00, description: 'Rico em sabor e textura, opção vegetariana.', image: 'https://placehold.co/600x400/777777/ffffff?text=Hambúrguer+Soja' },
+            { id: 'tofu_grelhado', name: 'Tofu Grelhado', category: 'Proteínas', price: 10.50, description: 'Proteína vegana, marinada e grelhada.', image: 'https://placehold.co/600x400/777777/ffffff?text=Tofu+Grelhado' },
+            { id: 'hamburguer_batatadoce', name: 'Hambúrguer de Batata Doce', category: 'Proteínas', price: 11.50, description: 'Sabor adocicado e textura macia.', image: 'https://placehold.co/600x400/777777/ffffff?text=Hambúrguer+Batata+Doce' },
+            { id: 'lanche_essencial', name: 'Lanche Essencial', category: 'Proteínas', price: 18.00, description: 'Pão rústico, carne premium, provolone, cebola caramelizada e maionese defumada.', image: 'https://placehold.co/600x400/333333/ffffff?text=Lanche+Essencial' },
+
+
+            // Saladas e Adicionais
+            { id: 'alface_crespa', name: 'Alface Crespa', category: 'Saladas e Adicionais', price: 2.00, description: 'Frescor e crocância em cada folha.', image: 'https://placehold.co/600x400/999999/ffffff?text=Alface+Crespa' },
+            { id: 'tomate_fresco', name: 'Tomate Fresco', category: 'Saladas e Adicionais', price: 2.50, description: 'Fatias suculentas para um toque de acidez.', image: 'https://placehold.co/600x400/999999/ffffff?text=Tomate+Fresco' },
+            { id: 'cebola_roxa', name: 'Cebola Roxa', category: 'Saladas e Adicionais', price: 2.50, description: 'Um toque agridoce e vibrante.', image: 'https://placehold.co/600x400/999999/ffffff?text=Cebola+Roxa' },
+            { id: 'picles_especiais', name: 'Picles Especiais', category: 'Saladas e Adicionais', price: 3.00, description: 'O toque azedinho que faz a diferença.', image: 'https://placehold.co/600x400/999999/ffffff?text=Picles+Especiais' },
+            { id: 'queijo_cheddar', name: 'Queijo Cheddar', category: 'Saladas e Adicionais', price: 4.00, description: 'Cremoso e saboroso que derrete na boca.', image: 'https://placehold.co/600x400/999999/ffffff?text=Queijo+Cheddar' },
+            { id: 'bacon_crocante', name: 'Bacon Crocante', category: 'Saladas e Adicionais', price: 5.00, description: 'Fatias crocantes e defumadas.', image: 'https://placehold.co/600x400/999999/ffffff?text=Bacon+Crocante' },
+
+            // Molhos
+            { id: 'molho_barbecue', name: 'Molho Barbecue', category: 'Molhos', price: 3.00, description: 'Defumado e agridoce, autêntico sabor.', image: 'https://placehold.co/600x400/bbbbbb/333333?text=Molho+Barbecue' },
+            { id: 'molho_aioli', name: 'Molho Aioli', category: 'Molhos', price: 3.50, description: 'Maionese de alho cremosa e cheia de sabor.', image: 'https://placehold.co/600x400/bbbbbb/333333?text=Molho+Aioli' },
+            { id: 'molho_pesto', name: 'Molho Pesto', category: 'Molhos', price: 4.00, description: 'Manjericão fresco, azeite e toque italiano.', image: 'https://placehold.co/600x400/bbbbbb/333333?text=Molho+Pesto' },
+            { id: 'molho_picante', name: 'Molho Picante da Casa', category: 'Molhos', price: 3.00, description: 'Para quem gosta de uma dose extra de emoção.', image: 'https://placehold.co/600x400/bbbbbb/333333?text=Molho+Picante' },
+
+            // Acompanhamentos
+            { id: 'batata_frita', name: 'Batata Frita', category: 'Acompanhamentos', price: 8.00, description: 'Douradas e crocantes, impossível comer uma só.', image: 'https://placehold.co/600x400/cccccc/333333?text=Batata+Frita' },
+            { id: 'aneis_cebola', name: 'Anéis de Cebola', category: 'Acompanhamentos', price: 9.00, description: 'Empanados e crocantes, perfeitos para acompanhar.', image: 'https://placehold.co/600x400/cccccc/333333?text=Anéis+de+Cebola' },
+            { id: 'mini_salada', name: 'Mini Salada', category: 'Acompanhamentos', price: 7.00, description: 'Opção leve e refrescante para equilibrar seu pedido.', image: 'https://placehold.co/600x400/cccccc/333333?text=Mini+Salada' },
+
+            // Bebidas
+            { id: 'refrigerante', name: 'Refrigerante', category: 'Bebidas', price: 6.00, description: 'As melhores marcas para refrescar sua sede.', image: 'https://placehold.co/600x400/dddddd/333333?text=Refrigerante' },
+            { id: 'suco_natural', name: 'Suco Natural', category: 'Bebidas', price: 8.00, description: 'Feito com frutas frescas, saúde e sabor em um copo.', image: 'https://placehold.co/600x400/dddddd/333333?text=Suco+Natural' },
+            { id: 'agua_mineral', name: 'Água Mineral', category: 'Bebidas', price: 4.00, description: 'Pura e cristalina, a melhor forma de se hidratar.', image: 'https://placehold.co/600x400/dddddd/333333?text=Água+Mineral' },
+
+            // Doces
+            { id: 'hamburguer_nutella', name: 'Hambúrguer Doce de Nutella', category: 'Doces', price: 15.00, description: 'Pão doce, Nutella cremosa e morangos frescos. Inesquecível!', image: 'https://placehold.co/600x400/eeeeee/333333?text=Hambúrguer+Doce+Nutella' },
+            { id: 'brownie_sorvete', name: 'Brownie com Sorvete', category: 'Doces', price: 14.00, description: 'O clássico quente e frio que sempre agrada.', image: 'https://placehold.co/600x400/eeeeee/333333?text=Brownie+Sorvete' },
+            { id: 'milkshake_oreo', name: 'Milkshake de Oreo', category: 'Doces', price: 13.00, description: 'Cremoso, com pedaços de Oreo, uma tentação!', image: 'https://placehold.co/600x400/eeeeee/333333?text=Milkshake+Oreo' },
+        ];
+
+        // Função para rolar suavemente para a seção
+        function scrollToSection(id) {
+            const targetElement = document.getElementById(id);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                console.warn(`Element with ID '${id}' not found. Cannot scroll.`);
+            }
+        }
+
+        // Modals elements
+        const loginModal = document.getElementById('loginModal');
+        const contactModal = document.getElementById('contactModal');
+        const menuModal = document.getElementById('menuModal');
+        const categoryItemsModal = document.getElementById('categoryItemsModal');
+        const cartModal = document.getElementById('cartModal');
+        const searchModal = document.getElementById('searchModal'); // New search modal
+
+        // Buttons and icons
+        const loginBtn = document.getElementById('loginBtn');
+        const contactBtn = document.getElementById('contactBtn');
+        const menuBtn = document.getElementById('menuBtn'); // New menu button
+        const cartIcon = document.getElementById('cartIcon');
+        const cartCount = document.getElementById('cartCount');
+        const searchInput = document.getElementById('searchInput'); // Desktop search
+        const mobileSearchInput = document.getElementById('mobileSearchInput'); // Mobile search input
+
+        // Close buttons for modals
+        document.getElementById('closeLoginModal')?.addEventListener('click', () => loginModal.style.display = 'none');
+        document.getElementById('closeContactModal')?.addEventListener('click', () => contactModal.style.display = 'none');
+        document.getElementById('closeMenuModal')?.addEventListener('click', () => menuModal.style.display = 'none');
+        document.getElementById('closeCategoryItemsModal')?.addEventListener('click', () => categoryItemsModal.style.display = 'none');
+        document.getElementById('closeCartModal')?.addEventListener('click', () => cartModal.style.display = 'none');
+        document.getElementById('closeSearchModal')?.addEventListener('click', () => searchModal.style.display = 'none');
+
+        // Open modals
+        loginBtn?.addEventListener('click', (e) => { e.preventDefault(); loginModal.style.display = 'flex'; });
+        contactBtn?.addEventListener('click', (e) => { e.preventDefault(); contactModal.style.display = 'flex'; });
+        menuBtn?.addEventListener('click', (e) => { e.preventDefault(); openMenuModal(); }); // Open main menu modal
+        cartIcon?.addEventListener('click', (e) => { e.preventDefault(); openCartModal(); });
+
+        // Open search modal for mobile (if search input is hidden on desktop)
+        // This is a simple toggle, you might want a dedicated search icon for mobile
+        if (window.innerWidth < 768) {
+             searchInput?.addEventListener('focus', () => searchModal.style.display = 'flex');
+        }
+
+
+        // Close modal when clicking outside of content
+        window.addEventListener('click', (event) => {
+            if (event.target == loginModal) loginModal.style.display = 'none';
+            if (event.target == contactModal) contactModal.style.display = 'none';
+            if (event.target == menuModal) menuModal.style.display = 'none';
+            if (event.target == categoryItemsModal) categoryItemsModal.style.display = 'none';
+            if (event.target == cartModal) cartModal.style.display = 'none';
+            if (event.target == searchModal) searchModal.style.display = 'none';
+        });
+
+        // Add smooth scroll functionality for navbar links
+        document.querySelectorAll('.navbar a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                // Exclude modal triggers from direct scroll, handle them separately
+                if (!['loginBtn', 'contactBtn', 'menuBtn', 'cartIcon'].includes(this.id)) {
+                    scrollToSection(targetId);
+                }
+            });
+        });
+
+        // Carousel functionality
+        const carouselTrack = document.getElementById('carouselTrack');
+        const carouselPrev = document.getElementById('carouselPrev');
+        const carouselNext = document.getElementById('carouselNext');
+        let slideIndex = 0;
+
+        if (carouselTrack && carouselPrev && carouselNext) {
+            const slides = carouselTrack.children;
+            const totalSlides = slides.length;
+
+            function updateCarousel() {
+                carouselTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+            }
+
+            carouselPrev.addEventListener('click', () => {
+                slideIndex = (slideIndex - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+            });
+
+            carouselNext.addEventListener('click', () => {
+                slideIndex = (slideIndex + 1) % totalSlides;
+                updateCarousel();
+            });
+
+            setInterval(() => {
+                slideIndex = (slideIndex + 1) % totalSlides;
+                updateCarousel();
+            }, 5000); // Auto-advance every 5 seconds
+        }
+
+        // Coupon code copy functionality
+        document.querySelectorAll('#coupons .card button').forEach(button => {
+            if (button.textContent === 'Copiar Código') {
+                button.addEventListener('click', (e) => {
+                    const couponCode = e.target.previousElementSibling.querySelector('span').textContent;
+                    const textArea = document.createElement('textarea');
+                    textArea.value = couponCode;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    try {
+                        document.execCommand('copy');
+                        console.log('Código do cupom copiado: ' + couponCode); // For now, console log
+                        // In a real app, you'd show a custom notification here
+                    } catch (err) {
+                        console.error('Falha ao copiar o código do cupom: ', err);
+                    }
+                    document.body.removeChild(textArea);
+                });
+            }
+        });
+
+        // --- Shopping Cart Logic ---
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (cartCount) {
+                cartCount.textContent = totalItems.toString();
+                cartCount.style.display = totalItems > 0 ? 'block' : 'none';
+            }
+        }
+
+        function addItemToCart(item) {
+            if (!item) return;
+
+            const existingItem = cart.find(cartItem => cartItem.id === item.id);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            updateCartCount();
+            openCartModal(); // Open cart modal after adding item
+            console.log('Item adicionado ao carrinho:', item.name);
+        }
+
+        function removeItemFromCart(itemId) {
+            const itemIndex = cart.findIndex(cartItem => cartItem.id === itemId);
+            if (itemIndex > -1) {
+                cart.splice(itemIndex, 1);
+            }
+            renderCartItems();
+            updateCartCount();
+        }
+
+        function updateItemQuantity(itemId, newQuantity) {
+            const item = cart.find(cartItem => cartItem.id === itemId);
+            if (item) {
+                item.quantity = Math.max(0, newQuantity); // Ensure quantity is not negative
+                if (item.quantity === 0) {
+                    removeItemFromCart(itemId); // Remove if quantity becomes 0
+                }
+            }
+            renderCartItems();
+            updateCartCount();
+        }
+
+        function renderCartItems() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalElement = document.getElementById('cartTotal');
+            const cartEmptyMessage = document.getElementById('cartEmptyMessage');
+            let total = 0;
+
+            if (!cartItemsContainer || !cartTotalElement || !cartEmptyMessage) return;
+
+            cartItemsContainer.innerHTML = ''; // Clear previous items
+
+            if (cart.length === 0) {
+                cartEmptyMessage.classList.remove('hidden');
+                cartItemsContainer.classList.add('hidden');
+            } else {
+                cartEmptyMessage.classList.add('hidden');
+                cartItemsContainer.classList.remove('hidden');
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'flex justify-between items-center border-b border-gray-100 py-2';
+                    itemElement.innerHTML = `
+                        <div class="flex items-center gap-4">
+                            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-md object-cover">
+                            <div>
+                                <h4 class="font-bold text-gray-800">${item.name}</h4>
+                                <p class="text-sm text-gray-600">R$ ${item.price.toFixed(2)} cada</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="bg-gray-200 text-gray-800 px-2 py-1 rounded" onclick="updateItemQuantity('${item.id}', ${item.quantity - 1})">-</button>
+                            <span class="font-bold">${item.quantity}</span>
+                            <button class="bg-gray-200 text-gray-800 px-2 py-1 rounded" onclick="updateItemQuantity('${item.id}', ${item.quantity + 1})">+</button>
+                            <button class="bg-red-500 text-white px-2 py-1 rounded ml-2" onclick="removeItemFromCart('${item.id}')">Remover</button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemElement);
+                });
+            }
+            cartTotalElement.textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        function openCartModal() {
+            renderCartItems();
+            if (cartModal) cartModal.style.display = 'flex';
+        }
+
+        document.getElementById('checkoutBtn')?.addEventListener('click', () => {
+            if (cart.length > 0) {
+                alert('Compra finalizada com sucesso! Total: ' + document.getElementById('cartTotal')?.textContent);
+                cart = []; // Clear cart after checkout
+                renderCartItems();
+                updateCartCount();
+                cartModal.style.display = 'none';
+            } else {
+                alert('Seu carrinho está vazio. Adicione itens antes de finalizar a compra.');
+            }
+        });
+
+        // --- Menu and Category Modals Logic ---
+        function openMenuModal() {
+            const menuModalContent = document.getElementById('menuModalContent');
+            if (!menuModalContent) return;
+
+            menuModalContent.innerHTML = '';
+            const categories = [...new Set(menuItems.map(item => item.category))]; // Get unique categories
+
+            categories.forEach(category => {
+                const categoryElement = document.createElement('div');
+                categoryElement.className = 'card cursor-pointer';
+                categoryElement.onclick = () => openCategoryModal(category);
+                // Find an image for the category. Using the first item's image for simplicity.
+                const categoryImage = menuItems.find(item => item.category === category)?.image || 'https://placehold.co/600x400/aaaaaa/333333?text=' + encodeURIComponent(category);
+                categoryElement.innerHTML = `
+                    <img src="${categoryImage}" alt="${category}" class="w-full h-32 object-cover">
+                    <div class="card-content">
+                        <h3 class="card-title text-center">${category}</h3>
+                    </div>
+                `;
+                menuModalContent.appendChild(categoryElement);
+            });
+            menuModal.style.display = 'flex';
+        }
+
+        function openCategoryModal(categoryName) {
+            const categoryItemsTitle = document.getElementById('categoryItemsTitle');
+            const categoryItemsContent = document.getElementById('categoryItemsContent');
+            if (!categoryItemsTitle || !categoryItemsContent) return;
+
+            categoryItemsTitle.textContent = categoryName;
+            categoryItemsContent.innerHTML = '';
+
+            const itemsInCategory = menuItems.filter(item => item.category === categoryName);
+
+            itemsInCategory.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'flex flex-col gap-2 p-4 border border-gray-200 rounded-lg bg-white shadow-sm';
+                itemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-40 object-cover rounded-md mb-2">
+                    <h4 class="font-bold text-gray-800 text-lg">${item.name}</h4>
+                    <p class="text-sm text-gray-600">${item.description}</p>
+                    <div class="flex justify-between items-center mt-auto">
+                        <span class="font-bold text-gray-900">R$ ${item.price.toFixed(2)}</span>
+                        <button class="btn-primary text-sm px-3 py-1" onclick="addItemToCart(menuItems.find(i => i.id === '${item.id}'))">Adicionar</button>
+                    </div>
+                `;
+                categoryItemsContent.appendChild(itemElement);
+            });
+
+            menuModal.style.display = 'none'; // Close main menu modal
+            categoryItemsModal.style.display = 'flex'; // Open category items modal
+        }
+
+        function closeCategoryItemsModal() {
+            categoryItemsModal.style.display = 'none';
+            openMenuModal(); // Go back to main menu modal
+        }
+
+        // --- Search Functionality ---
+        function filterMenuItems(query, container, noResultsElement) {
+            const lowerCaseQuery = query.toLowerCase();
+            const filteredItems = menuItems.filter(item =>
+                item.name.toLowerCase().includes(lowerCaseQuery) ||
+                item.description.toLowerCase().includes(lowerCaseQuery) ||
+                item.category.toLowerCase().includes(lowerCaseQuery)
+            );
+
+            container.innerHTML = ''; // Clear previous results
+
+            if (filteredItems.length === 0 && query.length > 0) {
+                noResultsElement.classList.remove('hidden');
+            } else {
+                noResultsElement.classList.add('hidden');
+                filteredItems.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'flex flex-col gap-2 p-4 border border-gray-200 rounded-lg bg-white shadow-sm';
+                    itemElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-40 object-cover rounded-md mb-2">
+                        <h4 class="font-bold text-gray-800 text-lg">${item.name}</h4>
+                        <p class="text-sm text-gray-600">${item.description}</p>
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="font-bold text-gray-900">R$ ${item.price.toFixed(2)}</span>
+                            <button class="btn-primary text-sm px-3 py-1" onclick="addItemToCart(menuItems.find(i => i.id === '${item.id}'))">Adicionar</button>
+                        </div>
+                    `;
+                    container.appendChild(itemElement);
+                });
+            }
+        }
+
+        // Desktop Search Input Listener
+        searchInput?.addEventListener('keyup', (e) => {
+            const resultsContainer = document.createElement('div'); // Temporary container for desktop results
+            resultsContainer.id = 'desktopSearchResults';
+            resultsContainer.className = 'absolute bg-white shadow-lg rounded-lg mt-2 w-full max-h-60 overflow-y-auto z-50';
+            const existingResults = document.getElementById('desktopSearchResults');
+            if(existingResults) existingResults.remove();
+
+            if (e.target.value.length > 0) {
+                document.body.appendChild(resultsContainer);
+                filterMenuItems(e.target.value, resultsContainer, document.createElement('div')); // No specific 'no results' element for desktop overlay
+                // Position the results container
+                const rect = e.target.getBoundingClientRect();
+                resultsContainer.style.top = `${rect.bottom + window.scrollY}px`;
+                resultsContainer.style.left = `${rect.left + window.scrollX}px`;
+                resultsContainer.style.width = `${rect.width}px`;
+
+                 // Add click listener to close results if clicking outside
+                document.addEventListener('click', function closeDesktopResults(event) {
+                    if (!resultsContainer.contains(event.target) && event.target !== searchInput) {
+                        resultsContainer.remove();
+                        document.removeEventListener('click', closeDesktopResults);
+                    }
+                });
+            } else {
+                if(existingResults) existingResults.remove();
+            }
+        });
+
+
+        // Mobile Search Input Listener (inside modal)
+        mobileSearchInput?.addEventListener('keyup', (e) => {
+            const searchResultsContainer = document.getElementById('searchResults');
+            const noSearchResultsElement = document.getElementById('noSearchResults');
+            if (searchResultsContainer && noSearchResultsElement) {
+                filterMenuItems(e.target.value, searchResultsContainer, noSearchResultsElement);
+            }
+        });
+
+        // Initial setup
+        updateCartCount(); // Set initial cart count
+
+        // Hide search input on mobile, show on desktop
+        function handleSearchVisibility() {
+            const desktopSearch = document.querySelector('.search-bar-container');
+            if (desktopSearch) {
+                if (window.innerWidth < 768) {
+                    desktopSearch.classList.add('hidden');
+                    // Add a search icon to navbar for mobile if needed
+                } else {
+                    desktopSearch.classList.remove('hidden');
+                    // Remove any mobile search icon if it was added
+                }
+            }
+        }
+        handleSearchVisibility();
+        window.addEventListener('resize', handleSearchVisibility);
+
+    </script>
+</body>
+</html>
+
